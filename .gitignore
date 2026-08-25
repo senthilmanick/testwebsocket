@@ -1,0 +1,138 @@
+# ============================================================
+# Rust / Cargo
+# ============================================================
+
+rust_backend/target/
+rust_backend/src/**/*.rs.bk
+
+# Uncomment for a library crate.
+# For applications, Cargo.lock should normally be committed.
+# Cargo.lock
+
+
+# ============================================================
+# IDE / Editors
+# ============================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains / CLion / IntelliJ / RustRover
+.idea/
+*.iml
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*#
+.#*
+
+
+# ============================================================
+# macOS
+# ============================================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+
+# ============================================================
+# Windows
+# ============================================================
+
+Thumbs.db
+Desktop.ini
+
+
+# ============================================================
+# Linux
+# ============================================================
+
+*~
+.directory
+
+
+# ============================================================
+# Logs
+# ============================================================
+
+*.log
+logs/
+
+
+# ============================================================
+# Runtime / temporary files
+# ============================================================
+
+tmp/
+temp/
+*.tmp
+*.pid
+
+
+# ============================================================
+# Environment / local configuration
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+# Local overrides that may contain machine-specific Zenoh config
+# zenoh-local.json5
+# zenoh-local.json
+# *.local.json5
+
+
+# ============================================================
+# Coverage / profiling
+# ============================================================
+
+coverage/
+*.profraw
+*.profdata
+lcov.info
+tarpaulin-report.html
+
+
+# ============================================================
+# Debug / generated data
+# ============================================================
+
+debug/
+captures/
+recordings/
+*.dump
+
+
+# ============================================================
+# Frontend generated files
+# ============================================================
+
+# Currently the frontend is plain HTML/CSS/JS, but keep these
+# ignored in case npm tooling is introduced later.
+node_modules/
+dist/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# ============================================================
+# Local certificates / secrets
+# ============================================================
+
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+secrets/

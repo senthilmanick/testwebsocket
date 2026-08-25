@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Python vs Rust WebSocket</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            width: 900px;
+            margin: 40px auto;
+        }
+
+        input {
+            width: 300px;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 14px;
+            margin-left: 8px;
+        }
+
+        .columns {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .panel {
+            flex: 1;
+            border: 1px solid #aaa;
+            padding: 15px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .result {
+            margin-top: 12px;
+            min-height: 60px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>WebSocket: Python vs Rust</h2>
+
+<input id="name" value="Curious">
+<button onclick="sendToBoth()">Send to Both</button>
+
+<div class="columns">
+
+    <div class="panel">
+        <h3>Python</h3>
+        <div>Status: <span id="pythonStatus" class="status">CONNECTING</span></div>
+        <div id="pythonResult" class="result"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Rust</h3>
+        <div>Status: <span id="rustStatus" class="status">CONNECTING</span></div>
+        <div id="rustResult" class="result"></div>
+    </div>
+
+</div>
+
+<script>
+const pythonSocket = new WebSocket("ws://127.0.0.1:8080");
+const rustSocket = new WebSocket("ws://127.0.0.1:8081");
+
+let pythonStart = 0;
+let rustStart = 0;
+
+pythonSocket.onopen = () => {
+    document.getElementById("pythonStatus").textContent = "CONNECTED";
+};
+
+pythonSocket.onclose = () => {
+    document.getElementById("pythonStatus").textContent = "DISCONNECTED";
+};
+
+pythonSocket.onerror = () => {
+    document.getElementById("pythonStatus").textContent = "ERROR";
+};
+
+pythonSocket.onmessage = (event) => {
+    const elapsed = performance.now() - pythonStart;
+
+    document.getElementById("pythonResult").textContent =
+        event.data + "\nRound trip: " + elapsed.toFixed(3) + " ms";
+};
+
+rustSocket.onopen = () => {
+    document.getElementById("rustStatus").textContent = "CONNECTED";
+};
+
+rustSocket.onclose = () => {
+    document.getElementById("rustStatus").textContent = "DISCONNECTED";
+};
+
+rustSocket.onerror = () => {
+    document.getElementById("rustStatus").textContent = "ERROR";
+};
+
+rustSocket.onmessage = (event) => {
+    const elapsed = performance.now() - rustStart;
+
+    document.getElementById("rustResult").textContent =
+        event.data + "\nRound trip: " + elapsed.toFixed(3) + " ms";
+};
+
+function sendToBoth() {
+    const name = document.getElementById("name").value;
+
+    if (pythonSocket.readyState === WebSocket.OPEN) {
+        pythonStart = performance.now();
+        pythonSocket.send(name);
+    } else {
+        document.getElementById("pythonResult").textContent =
+            "Python backend is not connected";
+    }
+
+    if (rustSocket.readyState === WebSocket.OPEN) {
+        rustStart = performance.now();
+        rustSocket.send(name);
+    } else {
+        document.getElementById("rustResult").textContent =
+            "Rust backend is not connected";
+    }
+}
+</script>
+
+</body>
+</html>
