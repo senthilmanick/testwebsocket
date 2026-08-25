@@ -10,7 +10,7 @@ def handler(websocket):
 
 def main():
     with serve(handler, HOST, PORT) as server:
-        print(f"Python WebSocket server: ws://{HOST}:{PORT}")
+        print(f"Python WebSocket Sync Server: ws://{HOST}:{PORT}")
         server.serve_forever()
 
 if __name__ == "__main__":

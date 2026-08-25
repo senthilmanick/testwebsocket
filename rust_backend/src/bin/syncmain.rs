@@ -8,7 +8,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let address = format!("{HOST}:{PORT}");
     let listener = TcpListener::bind(&address)?;
 
-    println!("Rust WebSocket server: ws://{address}");
+    println!("Rust WebSocket Sync Server: ws://{address}");
 
     for stream in listener.incoming() {
         let stream = stream?;
